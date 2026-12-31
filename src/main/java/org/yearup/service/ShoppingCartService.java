@@ -37,7 +37,6 @@ public class ShoppingCartService
         return shoppingCart;
     }
 
-    // add additional methods here
     public ShoppingCart create(CartItem cartItem){
         CartItem existing = shoppingCartRepository.findByUserIdAndProductId(cartItem.getUserId(), cartItem.getProductId());
         ShoppingCart shoppingCart = new ShoppingCart();
