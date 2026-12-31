@@ -11,8 +11,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 // Swagger: an Authorize button that takes a token, sent on every request as "Bearer <token>"
 @SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT")
 @OpenAPIDefinition(security = @SecurityRequirement(name = "bearerAuth"))
-public class ECommerceApplication
-{
+public class ECommerceApplication {
 
     public static void main(String[] args) {
         String dbName = System.getenv("DB_NAME");

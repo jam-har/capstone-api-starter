@@ -13,14 +13,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @DataJpaTest
 @Sql(scripts = "classpath:test-insert-data.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
-class ProductRepositoryTest
-{
+class ProductRepositoryTest {
     @Autowired
     private ProductRepository productRepository;
 
     @Test
-    public void getById_shouldReturn_theCorrectProduct()
-    {
+    public void getById_shouldReturn_theCorrectProduct() {
         // arrange
         int productId = 1;
 

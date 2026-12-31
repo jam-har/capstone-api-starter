@@ -17,12 +17,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/categories")
 @CrossOrigin
-public class CategoriesController
-{
+public class CategoriesController {
     private final CategoryService categoryService;
     private final ProductService productService;
-
-
 
 
     @Autowired
@@ -34,8 +31,7 @@ public class CategoriesController
 
     @GetMapping
     @PreAuthorize("permitAll()")
-    public List<Category> getAll()
-    {
+    public List<Category> getAll() {
         // find and return all categories
         return categoryService.getAllCategories();
     }
@@ -43,11 +39,10 @@ public class CategoriesController
 
     @GetMapping("/{id}")
     @PreAuthorize("permitAll()")
-    public Category getById(@PathVariable int id)
-    {
+    public Category getById(@PathVariable int id) {
         // get the category by id
         Category category = categoryService.getById(id);
-        if (category == null){
+        if (category == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id " + id);
         }
         return category;
@@ -56,10 +51,9 @@ public class CategoriesController
 
     @GetMapping("/{categoryId}/products")
     @PreAuthorize("permitAll()")
-    public List<Product> getProductsById(@PathVariable int categoryId)
-    {
+    public List<Product> getProductsById(@PathVariable int categoryId) {
         // get a list of product by categoryId
-        if (categoryService.getById(categoryId) == null){
+        if (categoryService.getById(categoryId) == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id " + categoryId);
         }
         return productService.listByCategoryId(categoryId);
@@ -68,11 +62,10 @@ public class CategoriesController
 
     @PostMapping
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ResponseEntity<Category> addCategory(@Valid @RequestBody Category category)
-    {
+    public ResponseEntity<Category> addCategory(@Valid @RequestBody Category category) {
         // insert the category and return it with status 201 Created
         Category saved = categoryService.create(category);
-        if (saved == null){
+        if (saved == null) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "A category called" + category.getName() + "already exists.");
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
@@ -81,24 +74,21 @@ public class CategoriesController
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public Category updateCategory(@PathVariable int id, @Valid @RequestBody Category category)
-    {
+    public Category updateCategory(@PathVariable int id, @Valid @RequestBody Category category) {
         // update the category by id and return the updated category (200 OK)
         Category updated = categoryService.update(id, category);
-        if (updated == null){
+        if (updated == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id " + id);
         }
         return updated;
     }
 
 
-
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ResponseEntity<Void> deleteCategory(@PathVariable int id)
-    {
+    public ResponseEntity<Void> deleteCategory(@PathVariable int id) {
         // delete the category by id and return status 204 No Content
-        if (categoryService.getById(id) == null){
+        if (categoryService.getById(id) == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id " + id);
         }
         categoryService.delete(id);
