@@ -37,6 +37,24 @@ public class ShoppingCartService
     }
 
     // add additional methods here
+    public ShoppingCart create(CartItem cartItem){
+        CartItem existing = shoppingCartRepository.findByUserIdAndProductId(cartItem.getUserId(), cartItem.getProductId());
+        ShoppingCart shoppingCart = new ShoppingCart();
+        ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
+        if (existing != null){
+            shoppingCartItem = shoppingCart.get(existing.getProductId());
+            shoppingCartItem.setQuantity(existing.getQuantity() + 1);
+            existing.setQuantity(existing.getQuantity() + 1);
+            shoppingCartRepository.save(existing);
+        }else{
+            shoppingCartItem.setProduct(productService.getById(cartItem.getProductId()));
+            shoppingCartItem.setQuantity(1);
+            shoppingCart.add(shoppingCartItem);
+            cartItem.setQuantity(1);
+            shoppingCartRepository.save(cartItem);
+        }
+        return getByUserId(cartItem.getUserId());
 
+    }
 
 }
